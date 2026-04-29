@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}build-quest{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="brand">build-quest</a>
+    <a href="{% url 'users:index' %}">Users</a>
+    <a href="{% url 'questions:index' %}">Questions</a>
+    <a href="{% url 'languages:index' %}">Languages</a>
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    &copy; 2026 build-quest
+  </footer>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
+
